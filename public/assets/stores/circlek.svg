@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <rect x="2" y="2" width="116" height="96" rx="20" fill="#f7eee9"/>
+  <path d="M42 33 60 18l18 15v19H42z" fill="#c98565"/>
+  <path d="M55 52V39h10v13" fill="#f8f0e8"/>
+  <path d="M39 34 60 16l21 18" fill="none" stroke="#805744" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="72" text-anchor="middle" fill="#704d3d" font-family="Georgia,serif" font-size="12" font-weight="700">Casa López</text>
+</svg>

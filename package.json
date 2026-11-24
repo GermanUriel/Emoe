@@ -1,0 +1,32 @@
+{
+  "name": "despensa-angular",
+  "version": "1.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "node dev.js",
+    "start:app": "node dev.js",
+    "build": "ng build",
+    "start:api": "node server.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/cdk": "^22.2.2",
+    "@angular/common": "^19.2.0",
+    "@angular/compiler": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@angular/material": "^22.2.2",
+    "@angular/platform-browser": "^19.2.0",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.6.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^19.2.0",
+    "@angular/cli": "^19.2.0",
+    "@angular/compiler-cli": "^19.2.0",
+    "typescript": "~5.7.2"
+  }
+}

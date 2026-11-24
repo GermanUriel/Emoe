@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" role="img" aria-label="Tazón de frijoles negros y aguacate">
+  <defs>
+    <linearGradient id="g6" x1="0" x2="1">
+      <stop offset="0%" stop-color="#4b7d44"/>
+      <stop offset="100%" stop-color="#294a2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="160" rx="22" fill="url(#g6)"/>
+  <circle cx="58" cy="52" r="22" fill="#8fd48f" opacity="0.8"/>
+  <circle cx="102" cy="48" r="18" fill="#86dca8" opacity="0.8"/>
+  <circle cx="164" cy="66" r="24" fill="#8ad08d" opacity="0.7"/>
+  <path d="M30 110c18-14 35-20 52-20s38 8 58 22c16 12 31 16 52 16H30z" fill="#132d1b" opacity="0.6"/>
+  <text x="110" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#f4fff1">Frijoles</text>
+  <text x="110" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#ebf8ed">negros</text>
+</svg>

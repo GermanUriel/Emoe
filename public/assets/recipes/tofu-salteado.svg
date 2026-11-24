@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" role="img" aria-label="Salteado de tofu con verduras">
+  <defs>
+    <linearGradient id="g2" x1="0" x2="1">
+      <stop offset="0%" stop-color="#97d96f"/>
+      <stop offset="100%" stop-color="#588d36"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="160" rx="22" fill="url(#g2)"/>
+  <circle cx="54" cy="52" r="20" fill="#f3f2d5" opacity="0.8"/>
+  <circle cx="103" cy="46" r="18" fill="#d9f0b1" opacity="0.85"/>
+  <circle cx="160" cy="58" r="22" fill="#cce98e" opacity="0.8"/>
+  <circle cx="127" cy="95" r="24" fill="#6b9a42" opacity="0.7"/>
+  <circle cx="77" cy="102" r="22" fill="#8fcf52" opacity="0.9"/>
+  <path d="M38 114c18-12 34-16 50-16s28 6 42 18 25 12 42 12H38z" fill="#1f4b1f" opacity="0.65"/>
+  <text x="110" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#f8fff3">Tofu</text>
+  <text x="110" y="143" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#f4fbef">salteado</text>
+</svg>

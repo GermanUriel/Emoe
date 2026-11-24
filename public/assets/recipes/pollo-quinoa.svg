@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" role="img" aria-label="Bowl de quinoa con pollo">
+  <defs>
+    <linearGradient id="g3" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ffb36b"/>
+      <stop offset="100%" stop-color="#d8693d"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="160" rx="22" fill="url(#g3)"/>
+  <circle cx="52" cy="54" r="18" fill="#f8d39d" opacity="0.8"/>
+  <circle cx="95" cy="45" r="14" fill="#d8efe4" opacity="0.78"/>
+  <circle cx="148" cy="56" r="20" fill="#bde0ae" opacity="0.8"/>
+  <circle cx="170" cy="95" r="22" fill="#f4c991" opacity="0.85"/>
+  <path d="M30 110c16-18 33-24 56-24s35 7 51 28c13 17 26 22 46 22H30z" fill="#874d39" opacity="0.72"/>
+  <text x="110" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#fffaf3">Pollo</text>
+  <text x="110" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#fff3ea">quinoa</text>
+</svg>

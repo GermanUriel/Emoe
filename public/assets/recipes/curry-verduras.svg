@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" role="img" aria-label="Curry verde de verduras y coco">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0%" stop-color="#4bc0a7"/>
+      <stop offset="100%" stop-color="#1d8f71"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="160" rx="22" fill="url(#g1)"/>
+  <circle cx="58" cy="54" r="24" fill="#d9f5d9" opacity="0.8"/>
+  <circle cx="118" cy="44" r="18" fill="#f3dd7d" opacity="0.8"/>
+  <circle cx="162" cy="72" r="26" fill="#e8f5d8" opacity="0.75"/>
+  <circle cx="92" cy="92" r="28" fill="#7ad2b8" opacity="0.9"/>
+  <path d="M42 112c10-12 26-18 42-18 14 0 25 4 36 15 11 12 20 18 38 18H42z" fill="#1f5d47" opacity="0.7"/>
+  <text x="110" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#f8fff7">Curry</text>
+  <text x="110" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#effaf6">verduras</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <rect x="2" y="2" width="116" height="96" rx="20" fill="#edf4ed"/>
+  <path d="M60 10c11 8 12 19 1 29-11-8-12-19-1-29Z" fill="#82a77c"/>
+  <path d="M60 39c-12-5-16-14-12-25 12 5 16 14 12 25Z" fill="#b7c99a"/>
+  <path d="M60 39c12-5 16-14 12-25-12 5-16 14-12 25Z" fill="#557b62"/>
+  <path d="M60 35v8" stroke="#557b62" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="60" y="70" text-anchor="middle" fill="#3c6548" font-family="Georgia,serif" font-size="12" font-weight="700">MiniSuper</text>
+  <text x="60" y="85" text-anchor="middle" fill="#3c6548" font-family="Georgia,serif" font-size="13" font-weight="700">Aurora</text>
+</svg>

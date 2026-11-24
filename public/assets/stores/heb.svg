@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <rect x="2" y="2" width="116" height="96" rx="20" fill="#f4f0e8"/>
+  <path d="M46 31h28v16H46z" fill="#c99558"/>
+  <path d="M50 27h20v5H50zm3-7h14v7H53z" fill="#8f6842"/>
+  <path d="M51 37h18M51 42h18" stroke="#fff7e9" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="60" y="76" text-anchor="middle" fill="#67513d" font-family="Georgia,serif" font-size="19" font-weight="700">Neto</text>
+  <circle cx="80" cy="26" r="3" fill="#90a66c"/><circle cx="85" cy="34" r="2" fill="#90a66c"/>
+</svg>

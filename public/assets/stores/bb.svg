@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <rect x="2" y="2" width="116" height="96" rx="20" fill="#fbf1e9"/>
+  <circle cx="60" cy="31" r="17" fill="#d89968"/>
+  <path d="m60 17 3.8 8 8.8 1.2-6.3 6.1 1.5 8.6-7.8-4.1-7.8 4.1 1.5-8.6-6.3-6.1 8.8-1.2z" fill="#fff8ee"/>
+  <text x="60" y="71" text-anchor="middle" fill="#674737" font-family="Georgia,serif" font-size="12" font-weight="700">Abarrotes</text>
+  <text x="60" y="86" text-anchor="middle" fill="#674737" font-family="Georgia,serif" font-size="12" font-weight="700">La Estrella</text>
+</svg>

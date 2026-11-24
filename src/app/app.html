@@ -1,0 +1,296 @@
+<main class="stage">
+<div class="phone">
+<div class="island"></div>
+<div id="app">
+@if (welcomeVisible) {
+  <section class="welcome-screen" [class.welcome-out]="welcomeFading" role="status" aria-label="Bienvenida a emoe">
+    <div class="welcome-brand">
+      <img class="welcome-mark" src="assets/emoe%20veloz.png" alt="">
+      <span>emoe</span>
+    </div>
+
+    <div class="welcome-main">
+      <div class="welcome-art">
+        <img src="assets/kitchen.svg" alt="">
+        <span class="welcome-note"><i aria-hidden="true">✦</i> Tu semana, más fácil</span>
+        <span class="welcome-sticker" aria-hidden="true">rico<br>y listo</span>
+      </div>
+      <p class="welcome-eyebrow">PLANEA · COMPRA · DISFRUTA</p>
+      <h1>¡Qué bueno<br>tenerte aquí!</h1>
+      <p class="welcome-copy">Comer rico y organizar tu despensa empieza hoy.</p>
+      @if (persistenceLoading) { <p class="api-status">Conectando con la base de datos local…</p> }
+      @if (persistenceError) {
+        <p class="api-status api-error" role="alert">{{ persistenceError }}</p>
+        <button class="welcome-start" [disabled]="persistenceLoading" (click)="retryPersistence()">Reintentar conexión</button>
+      }
+      <button class="welcome-start" [disabled]="!persistenceReady" (click)="start()">Comenzar <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="welcome-footer" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </section>
+}
+<div class="app-content" [attr.aria-hidden]="welcomeVisible" [attr.inert]="welcomeVisible ? '' : null">
+@for (k of [navKey]; track k) {
+<section class="screen" [class.s-fwd]="dir === 'fwd'" [class.s-bwd]="dir === 'bwd'">
+<div class="brandbar">
+  <div class="brand-home">
+    <img class="brand-mark" src="assets/emoe%20veloz.png" alt=""><span class="brand-word">emoe</span>
+    <span class="brand-caption">COMER BIEN, SIN COMPLICARSE</span>
+  </div>
+  @if (view === 'res' || view === 'plan' || view === 'shop') {
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button [class.active]="view === 'plan'" (click)="go('plan')" [attr.aria-current]="view === 'plan' ? 'page' : null">Mi semana</button>
+      <button [class.active]="view === 'shop'" (click)="go('shop')" [attr.aria-current]="view === 'shop' ? 'page' : null">Lista de compras</button>
+    </nav>
+  }
+</div>
+@switch (view) {
+
+@case ('onb') {
+  <header class="top">
+    @if (step) { <button class="nav-back" (click)="back()" aria-label="Atrás">‹</button> } @else { <span class="nav-back hide"></span> }
+    <div class="prog"><i [style.width.%]="(step + 1) / 6 * 100"></i></div>
+    <span class="mx">{{ step ? '' : 'MX' }}</span>
+  </header>
+
+  @if (step < 5) {
+    <div class="body">
+      @switch (step) {
+        @case (0) {
+          <h1>¿Dónde compras?</h1><p class="sub">Elige tu tienda para planificar tus compras.</p>
+          <div class="grid">
+            @for (s of storeList; track s[0]) {
+              <button class="card store" [class.sel]="store === s[0]" (click)="pickStore(s[0])" [attr.aria-label]="s[1]" [attr.aria-pressed]="store === s[0]"><img [src]="'assets/stores/' + s[0] + '.svg'" alt=""></button>
+            }
+          </div>
+        }
+        @case (1) {
+          <h1>¿Para cuántas personas cocinas?</h1><p class="sub">Adaptaremos tu plan y presupuesto.</p>
+          <div class="stepper"><button (click)="changePeople(-1)" [disabled]="people <= 1" aria-label="Quitar una persona">−</button><span aria-live="polite">{{ people }}</span><button class="dark" (click)="changePeople(1)" [disabled]="people >= 10" aria-label="Añadir una persona">+</button></div>
+        }
+        @case (2) {
+          <h1>¿Cuál es tu presupuesto semanal?</h1><p class="sub">Desliza hasta la cantidad que quieras gastar.</p>
+          <div class="big"><span>{{ money0(budget) }}</span><small>esta semana</small></div>
+          <input type="range" min="400" max="5000" step="50" [value]="budget" [style.--p]="(budget - 400) / 46 + '%'" (input)="setBudget($any($event.target).value)" aria-label="Presupuesto semanal en pesos mexicanos">
+          <div class="range-l"><span>400 MX$</span><span>5.000 MX$</span></div>
+        }
+        @case (3) {
+          <h1>¿Qué te apetece?</h1><p class="sub">Elige hasta 3</p>
+          <div class="grid two">
+            @for (m of MOODS; track m[0]) {
+              <button class="card pick" [class.sel]="moods.includes(m[0])" (click)="pickMood(m[0])" [attr.aria-pressed]="moods.includes(m[0])"><img [src]="'assets/icons/' + m[0] + '.svg'" alt="">{{ m[1] }}</button>
+            }
+          </div>
+        }
+        @case (4) {
+          <h1>¿Necesidades dietéticas?</h1><p class="sub">Opcional: elige las que apliquen.</p>
+          <div class="grid two">
+            @for (d of DIETS; track d[0]) {
+              <button class="card pick" [class.sel]="diets.includes(d[0])" (click)="pickDiet(d[0])" [attr.aria-pressed]="diets.includes(d[0])"><img [src]="'assets/icons/' + d[0] + '.svg'" alt="">{{ d[1] }}</button>
+            }
+          </div>
+        }
+      }
+    </div>
+  } @else {
+    <div class="kitchen-intro"><h1>¿Qué tienes en la cocina?</h1><p class="sub">Selecciona todos los electrodomésticos que tengas.</p></div>
+    <div class="kitchen">
+      <div class="kscroll" #ks>
+        <div class="scene">
+          <img src="assets/kitchen.svg" alt="Cocina ilustrada">
+          @for (a of APPLIANCES; track a.id) {
+            <button class="chip" [class.sel]="appl.includes(a.id)" [style.left.%]="a.x" [style.top.%]="a.y" (click)="pickAppl(a.id)" [attr.aria-pressed]="appl.includes(a.id)">{{ a.label }}</button>
+          }
+        </div>
+      </div>
+      <button class="knext" (click)="ks.scrollLeft = ks.scrollLeft + 240" aria-label="Ver más">›</button>
+    </div>
+  }
+  <div class="foot"><button class="btn" [disabled]="!okNext" (click)="next()">{{ step === 5 ? 'Generar' : 'Siguiente' }}</button></div>
+}
+
+@case ('load') {
+  <div class="load">
+    <div class="loading-card" aria-hidden="true">
+      <div class="loading-image"><span></span><i></i><b></b></div>
+      <div class="loading-copy"><i></i><i></i><i></i></div>
+      <div class="loading-badge"></div>
+    </div>
+    <div class="api-loader" role="status" aria-label="Buscando recetas disponibles"></div>
+  </div>
+  <div class="ltxt"><span class="load-eyebrow">TU SEMANA, EN PREPARACIÓN</span><h1>Buscando recetas<span class="dots"></span></h1><p class="sub">Consultando Spoonacular y las recetas guardadas, con tus preferencias.</p><div class="load-track" aria-hidden="true"><i></i></div></div>
+}
+
+@case ('res') {
+  <header class="top"><button class="nav-back" (click)="back()" aria-label="Atrás">‹</button><h2>{{ planError ? 'Plan sin actualizar' : 'Tu plan de comidas está listo' }}</h2></header>
+  <div class="body results-body">
+    <div class="pill"><i></i>Planificado para {{ store ? STORES[store] : 'tu tienda' }}</div>
+    @if (planError) { <p class="api-status api-error">{{ planError }}</p> }
+    @if (planNotice) { <p class="api-status connected">{{ planNotice }}</p> }
+    @if (isLoadingSavedRecipes) { <p class="api-status">Traduciendo tus platillos guardados al español…</p> }
+    @if (savedRecipeError) { <p class="api-status api-error">{{ savedRecipeError }}</p> }
+    @if (plan.length) {
+      <div class="plan-content">
+      <div class="stats">
+        <div class="stat" [class.over]="planCost() > budget">
+          <small>Coste estimado</small><b>{{ money(planCost()) }}</b> <span>/ {{ money(budget) }}</span>
+          <div class="bar"><i [style.width.%]="Math.min(100, planCost() / budget * 100)"></i></div>
+        </div>
+        <button class="stat" (click)="go('shop')"><small>Toca para ver</small><b style="font-size:16px;font-family:var(--serif)">Compra</b><br><span>{{ doneCount() }}/{{ shopData().all.length }} artículos comprados</span></button>
+      </div>
+      @for (e of sortedPlan(); track e.u; let i = $index) {
+        <div class="meal" [style.animation-delay]="i * 0.07 + 's'">
+          <img [src]="recipeImage(e.id)" alt="">
+          <div><small>{{ dayName(e.date) }}</small><h3>{{ recipeName(e.id) }}</h3>
+            <span class="tag">{{ moodName(R[e.id]) }}</span><span class="tag">👤 {{ people }}</span><span class="tag">{{ money(R[e.id].cost * people) }}</span>
+            <button class="recipe-open" (click)="openRecipe(e.id)">Ver receta</button></div>
+        </div>
+      }
+      </div>
+    }
+    <section class="api-discovery">
+      <div class="api-heading"><span>RECETAS EN VIVO</span><b>SPOONACULAR API</b></div>
+      <h3>Busca recetas del API</h3>
+      <p>Añade recetas que cumplan tus filtros. Disponible: {{ money(remainingBudget()) }} de tu presupuesto semanal.</p>
+      <div class="api-search">
+        <input [value]="recipeSearch" (input)="recipeSearch = $any($event.target).value" (keydown.enter)="searchExternalRecipes()" placeholder="Ej. tacos de pescado" maxlength="40" aria-label="Buscar recetas">
+        <button (click)="searchExternalRecipes()" [disabled]="isLoadingExternal">{{ isLoadingExternal ? 'Buscando…' : 'Buscar' }}</button>
+      </div>
+      <p class="api-status">Costo estimado por ración según ingredientes. El plan respeta tu presupuesto de {{ money(budget) }}.</p>
+      @if (externalSource === 'spoonacular') { <p class="api-status connected">✓ Resultados recibidos de Spoonacular</p> }
+      @if (externalSource === 'mixed') { <p class="api-status connected">Combinamos recetas en vivo y guardadas para ofrecer más variedad</p> }
+      @if (externalSource === 'cached') { <p class="api-status connected">Priorizamos recetas guardadas para evitar repeticiones</p> }
+      @if (externalError) { <p class="api-status api-error">{{ externalError }}</p> }
+      @if (externalRecipes.length) {
+        <label class="api-date">Añadir al día
+          <select [value]="apiTargetDate" (change)="apiTargetDate = $any($event.target).value">
+            @for (d of weekDays().slice(1, 6); track d.ds) { <option [value]="d.ds">{{ d.name }} {{ d.num }}</option> }
+          </select>
+        </label>
+        @for (r of externalRecipes; track r.id) {
+          <div class="api-result">
+            <div><b>{{ r.name }}</b><small>{{ money(r.cost) }} por ración</small></div>
+            <div class="api-result-actions"><button class="recipe-preview" (click)="openRecipe(r.id)">Receta</button><button (click)="addExternalRecipe(r.id)">Añadir</button></div>
+          </div>
+        }
+      } @else if (externalSource && !isLoadingExternal) {
+        <p class="api-status">No hay recetas que coincidan con tus filtros y que quepan en los {{ money(remainingBudget()) }} disponibles.</p>
+      }
+    </section>
+  </div>
+  <div class="foot"><button class="btn sec" (click)="openRegen()">↻ Regenerar</button><button class="btn" (click)="savePlan()">Guardar plan</button></div>
+}
+
+@case ('plan') {
+  <header class="top"><button class="nav-back" (click)="back()" aria-label="Atrás">‹</button><h2>Planificador de comidas</h2><button class="ic" style="margin-left:0" (click)="openRegen()" aria-label="Generar plan nuevo">✦</button></header>
+  <div class="week"><button (click)="moveWeek(-1)">‹</button><span>Esta semana<b>{{ weekRange() }}</b></span><button (click)="moveWeek(1)">›</button></div>
+  <div class="body week-body" style="padding-top:0">
+    @if (isLoadingSavedRecipes) { <p class="api-status">Traduciendo tus platillos guardados al español…</p> }
+    @if (savedRecipeError) { <p class="api-status api-error">{{ savedRecipeError }}</p> }
+    @for (d of weekDays(); track d.ds) {
+      <div class="day">
+        <div class="dh"><span>{{ d.name }} {{ d.num }}</span><button (click)="clearDay(d.ds)" aria-label="Vaciar día">···</button><button (click)="openAdd(d.ds)" aria-label="Añadir receta">+</button></div>
+        @for (e of entries(d.ds); track e.u) {
+          <div class="row"><img [src]="recipeImage(e.id)" alt=""><div>{{ recipeName(e.id) }}<br><em>Cena</em><small>{{ people }} raciones</small></div><button class="row-recipe" (click)="openRecipe(e.id)" aria-label="Ver receta">Receta</button><button (click)="removeEntry(e.u)" aria-label="Quitar">···</button></div>
+        } @empty { <p class="none">Aún no hay recetas</p> }
+      </div>
+    }
+  </div>
+  <div class="foot"><button class="btn" (click)="go('shop')">Ver lista de compras</button></div>
+}
+
+@case ('shop') {
+  <header class="top"><button class="nav-back" (click)="back()" aria-label="Atrás">‹</button><h2>Compra</h2>
+    <button class="ic" style="margin-left:-60px" (click)="share()" aria-label="Compartir">⇪</button><button class="ic" style="margin-left:0" (click)="go('plan', 'bwd')" aria-label="Planificador">▦</button></header>
+  <div class="body" (click)="menu = false">
+    @if (isLoadingSavedRecipes) { <p class="api-status">Traduciendo los ingredientes de tus platillos guardados…</p> }
+    @if (savedRecipeError) { <p class="api-status api-error">{{ savedRecipeError }}</p> }
+    <div class="sec-h"><b>Comidas planificadas</b><button (click)="hide = !hide; save()">{{ hide ? 'Mostrar' : 'Ocultar' }}</button></div>
+    <small style="font-size:9.5px;color:var(--muted)">{{ plan.length }} seleccionadas · {{ planRange() }}</small>
+    @if (!hide) {
+      <div class="polas">@for (e of sortedPlan(); track e.u) { <div class="pola"><img [src]="recipeImage(e.id)" alt=""><small>{{ dayLabel(e.date) }}</small></div> }</div>
+    }
+    <div class="sec-h" style="margin-top:12px"><span><b>Tu lista de la compra</b><br><small>{{ shopData().all.length }} artículos</small></span>
+      <div class="grp"><small>Agrupar por</small><button (click)="menu = !menu; $event.stopPropagation()">{{ groupName() }} ▾</button>
+        @if (menu) { <div class="pop">@for (g of GROUPS; track g[0]) { <button [class.on]="g[0] === group" (click)="setGroup(g[0])">{{ g[1] }}</button> }</div> }
+      </div>
+    </div>
+    @for (g of groups(); track g[0]) {
+      <div class="gl"><span>{{ g[0] }}</span><i>{{ doneIn(g[1]) }}/{{ g[1].length }}</i></div>
+      @for (i of g[1]; track i.k) {
+        <div class="item" [class.done]="checked[i.k]" (click)="check(i.k)"><span class="dot" [style.background]="COLORS[i.aisle]">{{ i.name[0].toUpperCase() }}</span><div>{{ i.name }}<small>{{ i.qty || i.aisle }}</small></div><span class="ck">✓</span></div>
+      }
+    } @empty { <p class="none">Tu lista está vacía.</p> }
+    <div style="height:60px"></div>
+  </div>
+  <button class="fab" (click)="openItem()" aria-label="Añadir artículo">+</button>
+}
+}
+</section>
+}
+@if (!welcomeVisible && persistenceError) {
+  <div class="persistence-alert" role="alert">
+    <span>{{ persistenceError }}</span>
+    <button (click)="retryPersistence()">Reintentar guardado</button>
+  </div>
+}
+</div>
+</div>
+
+<div class="sheet" [class.open]="sheet" [class.recipe-sheet]="sheet === 'recipe'" (click)="sheet = null">
+  @if (sheet) {
+    <div (click)="$event.stopPropagation()">
+      @switch (sheet) {
+        @case ('regen') { <h3>¿Generar un plan nuevo?</h3><p class="sub" style="margin:0 0 6px">Se reemplazarán las comidas de la semana actual.</p><button class="btn" (click)="doRegen()">Generar</button><button class="btn sec" (click)="sheet = null">Cancelar</button> }
+        @case ('recipe') {
+          @if (recipeDetailId && R[recipeDetailId]; as recipe) {
+            <div class="recipe-detail-head">
+              <img [src]="recipeImage(recipe.id)" alt="">
+              <div><p class="recipe-kicker">RECETA DE SPOONACULAR</p><h3>{{ recipeName(recipe.id) }}</h3></div>
+            </div>
+            @if (isLoadingRecipe) { <p class="recipe-message">Cargando y traduciendo la receta…</p> }
+            @if (recipeError) { <p class="api-status api-error">{{ recipeError }}</p> }
+            @if (!isLoadingRecipe && !recipeError && recipe.instructions?.length) {
+              <h4 class="recipe-section-title">Ingredientes · {{ people }} porciones</h4>
+              <ul class="recipe-ingredients">
+                @for (ingredient of recipe.ings; track $index) {
+                  <li><b>{{ qty(ingredient[1] * people, ingredient[2]) }}</b> {{ ingredient[0] }}</li>
+                }
+              </ul>
+              <h4 class="recipe-section-title">Preparación</h4>
+              <ol class="recipe-steps">
+                @for (instruction of recipe.instructions; track $index) { <li>{{ instruction }}</li> }
+              </ol>
+            }
+            @if (!isLoadingRecipe && !recipeError && !recipe.instructions?.length) {
+              <p class="recipe-message">Spoonacular no incluyó los pasos de preparación para esta receta.</p>
+            }
+          }
+        }
+        @case ('add') { <h3>Añadir a {{ dayLabel(sheetDate) }}</h3>
+          <p class="api-status">Disponible del presupuesto semanal: {{ money(remainingBudget()) }}</p>
+          <input class="recipe-search" [value]="recipeSearch" (input)="recipeSearch = $any($event.target).value" placeholder="Buscar receta por nombre" maxlength="40" aria-label="Buscar receta por nombre">
+          <div class="api-actions">
+            <button class="btn sec small" (click)="searchExternalRecipes()" [disabled]="isLoadingExternal">{{ isLoadingExternal ? 'Buscando…' : 'Buscar sugerencias' }}</button>
+          </div>
+          @if (externalSource === 'spoonacular') { <p class="api-status connected">Resultados en vivo de Spoonacular</p> }
+          @if (externalSource === 'mixed') { <p class="api-status connected">Combinamos recetas en vivo y guardadas para ofrecer más variedad</p> }
+          @if (externalSource === 'cached') { <p class="api-status connected">Priorizamos recetas guardadas para evitar repeticiones</p> }
+          @if (externalError) { <p class="api-status api-error">{{ externalError }}</p> }
+          @for (r of filteredRecipes(); track r.id) { 
+            <div class="opt"><img [src]="recipeImage(r.id)" alt=""><span>{{ r.name }}<small>{{ money(r.cost) }} por ración</small></span><button class="recipe-preview" (click)="openRecipe(r.id)">Receta</button><button class="opt-add" (click)="addRecipe(r.id)">Añadir</button></div>
+          }
+          @if (!filteredRecipes().length && !externalError && !isLoadingExternal) {
+            <p class="none">{{ externalSource ? 'Spoonacular no encontró recetas.' : 'Busca una receta para consultar Spoonacular.' }}</p>
+          }
+        }
+        @case ('item') { <h3>Añadir artículo</h3><input #inp placeholder="Ej. Pan integral" maxlength="40" (keyup.enter)="saveItem(inp.value)"><button class="btn" (click)="saveItem(inp.value)">Añadir</button> }
+      }
+    </div>
+  }
+</div>
+<div class="toast" [class.show]="toastMsg" role="status" aria-live="polite">{{ toastMsg }}</div>
+</div>
+</main>

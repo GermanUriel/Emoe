@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" role="img" aria-label="Paella de verduras y arroz">
+  <defs>
+    <linearGradient id="g8" x1="0" x2="1">
+      <stop offset="0%" stop-color="#f7d55d"/>
+      <stop offset="100%" stop-color="#d89b35"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="160" rx="22" fill="url(#g8)"/>
+  <circle cx="64" cy="52" r="18" fill="#f9f0b2" opacity="0.8"/>
+  <circle cx="108" cy="46" r="16" fill="#d8f3b4" opacity="0.8"/>
+  <circle cx="156" cy="64" r="22" fill="#f1ad5d" opacity="0.7"/>
+  <path d="M28 110c18-13 32-20 56-20s40 8 62 22c17 11 27 14 48 14H28z" fill="#855d1b" opacity="0.7"/>
+  <text x="110" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#fffdf7">Paella</text>
+  <text x="110" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#fffaf0">verduras</text>
+</svg>
