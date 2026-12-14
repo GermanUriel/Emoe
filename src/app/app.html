@@ -18,7 +18,7 @@
       <p class="welcome-eyebrow">PLANEA · COMPRA · DISFRUTA</p>
       <h1>¡Qué bueno<br>tenerte aquí!</h1>
       <p class="welcome-copy">Comer rico y organizar tu despensa empieza hoy.</p>
-      @if (persistenceLoading) { <p class="api-status">Conectando con la base de datos local…</p> }
+      @if (persistenceLoading) { <p class="api-status">Cargando tus datos guardados…</p> }
       @if (persistenceError) {
         <p class="api-status api-error" role="alert">{{ persistenceError }}</p>
         <button class="welcome-start" [disabled]="persistenceLoading" (click)="retryPersistence()">Reintentar conexión</button>

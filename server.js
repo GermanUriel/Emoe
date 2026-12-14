@@ -2,29 +2,34 @@ require('dotenv').config();
 const fs = require('node:fs');
 const path = require('node:path');
 const express = require('express');
-const Database = require('better-sqlite3');
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
-const databasePath = process.env.USER_DATA_DB || path.join(__dirname, 'data', 'emoe.sqlite');
+const isVercel = process.env.VERCEL === '1';
+let getUserState;
+let saveUserState;
 
-fs.mkdirSync(path.dirname(databasePath), { recursive: true });
-const database = new Database(databasePath);
-database.pragma('journal_mode = WAL');
-database.exec(`
-  CREATE TABLE IF NOT EXISTS user_app_state (
-    user_id TEXT PRIMARY KEY,
-    state_json TEXT NOT NULL,
-    updated_at TEXT NOT NULL
-  )
-`);
-const getUserState = database.prepare('SELECT state_json FROM user_app_state WHERE user_id = ?');
-const saveUserState = database.prepare(`
-  INSERT INTO user_app_state (user_id, state_json, updated_at)
-  VALUES (?, ?, ?)
-  ON CONFLICT(user_id) DO UPDATE SET
-    state_json = excluded.state_json,
-    updated_at = excluded.updated_at
-`);
+if (!isVercel) {
+  const Database = require('better-sqlite3');
+  const databasePath = process.env.USER_DATA_DB || path.join(__dirname, 'data', 'emoe.sqlite');
+  fs.mkdirSync(path.dirname(databasePath), { recursive: true });
+  const database = new Database(databasePath);
+  database.pragma('journal_mode = WAL');
+  database.exec(`
+    CREATE TABLE IF NOT EXISTS user_app_state (
+      user_id TEXT PRIMARY KEY,
+      state_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )
+  `);
+  getUserState = database.prepare('SELECT state_json FROM user_app_state WHERE user_id = ?');
+  saveUserState = database.prepare(`
+    INSERT INTO user_app_state (user_id, state_json, updated_at)
+    VALUES (?, ?, ?)
+    ON CONFLICT(user_id) DO UPDATE SET
+      state_json = excluded.state_json,
+      updated_at = excluded.updated_at
+  `);
+}
 
 const DIET_KEYS = {
   vegan: 'vegano',
@@ -407,6 +412,9 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: '5mb' }));
 
 app.get('/api/user-state/:userId', (req, res) => {
+  if (!getUserState) {
+    return res.status(503).json({ error: 'El estado de la app se guarda en el navegador cuando está desplegada.' });
+  }
   const { userId } = req.params;
   if (!/^[a-zA-Z0-9_-]{8,80}$/.test(userId)) {
     return res.status(400).json({ error: 'El identificador del navegador no es válido.' });
@@ -421,6 +429,9 @@ app.get('/api/user-state/:userId', (req, res) => {
 });
 
 app.put('/api/user-state/:userId', (req, res) => {
+  if (!saveUserState) {
+    return res.status(503).json({ error: 'El estado de la app se guarda en el navegador cuando está desplegada.' });
+  }
   const { userId } = req.params;
   const { state } = req.body || {};
   if (!/^[a-zA-Z0-9_-]{8,80}$/.test(userId)) {
@@ -447,7 +458,7 @@ app.get('/api/nutrition/recipes/:id', async (req, res) => {
   const id = req.params.id;
   if (!/^\d+$/.test(id)) return res.status(400).json({ error: 'El identificador de la receta no es válido.' });
   if (!apiKey || apiKey === 'tu_clave_aqui' || apiKey === 'tu_clave') {
-    return res.status(503).json({ error: 'Configura una clave válida de Spoonacular en .env (SPOONACULAR_API_KEY).' });
+    return res.status(503).json({ error: 'Configura una clave válida en la variable de entorno SPOONACULAR_API_KEY.' });
   }
 
   try {
@@ -481,7 +492,7 @@ app.get('/api/nutrition/search', async (req, res) => {
     return res.status(400).json({ error: 'El presupuesto debe ser un número válido mayor o igual a cero.' });
   }
   if (!apiKey || apiKey === 'tu_clave_aqui' || apiKey === 'tu_clave') {
-    return res.status(503).json({ error: 'Configura una clave válida de Spoonacular en .env (SPOONACULAR_API_KEY).' });
+    return res.status(503).json({ error: 'Configura una clave válida en la variable de entorno SPOONACULAR_API_KEY.' });
   }
   try {
     const params = new URLSearchParams({
@@ -599,6 +610,10 @@ app.get('/api/nutrition/search', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Nutrition API proxy running on http://localhost:${PORT}`);
-});
+if (!isVercel) {
+  app.listen(PORT, () => {
+    console.log(`Nutrition API proxy running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = { app };

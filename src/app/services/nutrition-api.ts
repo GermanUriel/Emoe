@@ -1,3 +1,5 @@
+import { API_BASE_URL } from './api-base-url';
+
 export interface Recipe {
   id: string;
   name: string;
@@ -70,12 +72,12 @@ export class NutritionApiService {
     let onlineResults: Recipe[] = [];
     let fallbackReason = '';
     try {
-      const response = await fetch(`http://127.0.0.1:3001/api/nutrition/search?${params.toString()}`);
+      const response = await fetch(`${API_BASE_URL}/nutrition/search?${params.toString()}`);
       let data: NutritionApiPayload;
       try {
         data = await response.json() as NutritionApiPayload;
       } catch {
-        throw new Error(`El API local de recetas devolvió una respuesta inválida (HTTP ${response.status}).`);
+        throw new Error(`El API de recetas devolvió una respuesta inválida (HTTP ${response.status}).`);
       }
       if (!response.ok) throw new Error(data.error || `No se pudo consultar Spoonacular (${response.status}).`);
       if (data.source !== 'spoonacular' || !Array.isArray(data.results)) {
@@ -153,16 +155,16 @@ export class NutritionApiService {
 
     let response: Response;
     try {
-      response = await fetch(`http://127.0.0.1:3001/api/nutrition/recipes/${match[1]}`);
+      response = await fetch(`${API_BASE_URL}/nutrition/recipes/${match[1]}`);
     } catch {
-      throw new Error('No se pudo conectar con el API local para cargar la receta.');
+      throw new Error('No se pudo conectar con el API para cargar la receta.');
     }
 
     let data: NutritionRecipePayload;
     try {
       data = await response.json() as NutritionRecipePayload;
     } catch {
-      throw new Error(`El API local devolvió una respuesta inválida (HTTP ${response.status}).`);
+      throw new Error(`El API devolvió una respuesta inválida (HTTP ${response.status}).`);
     }
     if (!response.ok) throw new Error(data.error || `No se pudo cargar la receta (${response.status}).`);
     if (data.source !== 'spoonacular' || data.recipe?.translated !== true ||

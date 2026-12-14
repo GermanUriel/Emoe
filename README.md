@@ -18,8 +18,13 @@ Versión en **Angular 19** (componente standalone, TypeScript) de la app del vid
 
 `npm start` inicia Angular y el servidor de recetas. `npm run start:app` hace lo mismo. Si necesitas ejecutarlos por separado, abre dos terminales: `npm run start:api` para el servidor y `ng serve` para Angular. Las consultas del navegador van directamente al servidor local en el puerto 3001.
 
+## Publicar en Vercel
+Importa este repositorio en Vercel y despliega la rama deseada. `vercel.json` configura la compilación Angular, el directorio de salida y la API serverless; no se necesita dejar esta computadora encendida. En la configuración del proyecto agrega `SPOONACULAR_API_KEY` como variable de entorno y vuelve a desplegar para habilitar las recetas en vivo.
+
 ## Persistencia de datos
-Las preferencias, el plan semanal, las recetas guardadas y la lista de compras se guardan en SQLite en `data/emoe.sqlite`. La app crea la base y migra automáticamente los datos existentes del localStorage del navegador al primer inicio. La información se asocia a ese navegador en este equipo; no hay cuentas ni sincronización entre dispositivos. No borres el archivo SQLite si quieres conservar los datos. Para cambiar dónde se crea, configura `USER_DATA_DB` antes de iniciar el servidor.
+En local, las preferencias, el plan semanal, las recetas guardadas y la lista se sincronizan con SQLite en `data/emoe.sqlite`. La app crea la base y migra automáticamente los datos existentes del localStorage del navegador al primer inicio. Para cambiar la ruta, configura `USER_DATA_DB`.
+
+En Vercel, los datos se guardan en el `localStorage` del navegador: se conservan en ese navegador, pero no se sincronizan entre dispositivos.
 
 ## Configurar la API de recetas
 El plan semanal y las búsquedas para añadir recetas consultan Spoonacular en vivo. Para habilitarlos, copia `.env.example` como `.env` y configura una clave válida:

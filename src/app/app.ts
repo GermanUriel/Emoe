@@ -15,7 +15,7 @@ const RMAP: Record<string, Recipe> = {};
 
 @Component({ selector: 'app-root', standalone: true, templateUrl: './app.html' })
 export class App implements OnDestroy {
-  // ----- Estado persistido en SQLite; localStorage conserva una copia local -----
+  // ----- Estado sincronizado con SQLite en local y guardado en el navegador en Vercel -----
   view = 'onb'; step = 0; store: string | null = null; people = 2; budget = 800;
   moods: string[] = []; diets: string[] = []; appl: string[] = [];
   plan: { u: string; id: string; date: string }[] = []; wk = 0;

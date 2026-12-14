@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "emoe-project-architecture",
+      "displayName": "Arquitectura de Emoe",
+      "description": "Diagrama visual de arquitectura y flujo de datos del proyecto Emoe.",
+      "actions": [
+        {
+          "name": "refresh",
+          "description": "Recarga el diagrama."
+        }
+      ]
+    }
+  ]
+}
